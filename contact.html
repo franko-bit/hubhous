@@ -6,22 +6,24 @@
   <title>HubHome | Contact</title>
   <style>
     :root {
-      --cream: #121212;
-      --cream-soft: #1a1a1a;
-      --charcoal: #f1ece4;
-      --charcoal-soft: #b8b0a5;
-      --gold: #d6a56d;
-      --gold-soft: #e2bd8c;
-      --line: rgba(255,255,255,0.12);
-      --white: #f8f5ef;
-      --bg-dark: #111111;
+      --cream: #282B4A;
+      --cream-soft: #343A5E;
+      --cream-alt: #2F3356;
+      --charcoal: #EEEBDA;
+      --charcoal-soft: #DCD6C5;
+      --charcoal-lighter: #C5BFAF;
+      --gold: #EEEBDA;
+      --gold-soft: #F5F2E9;
+      --line: rgba(238,235,218,0.14);
+      --white: #EEEBDA;
+      --bg-dark: #1E223F;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: linear-gradient(135deg, #121212 0%, #201d1a 100%);
+      background: linear-gradient(135deg, #282B4A 0%, #343A5E 100%);
       color: var(--charcoal);
       font-family: 'Segoe UI', system-ui, sans-serif;
     }
@@ -36,9 +38,9 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(18,18,18,0.78);
+      background: rgba(40,43,74,0.88);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid var(--line);
     }
     .header-inner {
       display: flex;
@@ -92,9 +94,9 @@
       top: 80px;
       left: 0;
       right: 0;
-      background: rgba(18,18,18,0.95);
+      background: rgba(30,34,63,0.96);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid var(--line);
       z-index: 19;
       max-height: 0;
       overflow: hidden;
@@ -198,7 +200,7 @@
       margin: 0;
     }
     .contact-panel {
-      background: rgba(255,255,255,0.055);
+      background: rgba(238,235,218,0.055);
       border: 1px solid var(--line);
       padding: 2rem;
       box-shadow: 0 20px 50px rgba(0,0,0,0.2);
@@ -233,7 +235,7 @@
       gap: 2rem;
     }
     .card {
-      background: rgba(255,255,255,0.055);
+      background: rgba(238,235,218,0.055);
       border: 1px solid var(--line);
       padding: 2rem;
     }
@@ -263,8 +265,8 @@
     }
     input, textarea {
       width: 100%;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(238,235,218,0.18);
+      background: rgba(238,235,218,0.08);
       padding: 1rem 1rem;
       font: inherit;
       color: var(--charcoal);
@@ -275,7 +277,7 @@
     button {
       border: none;
       background: var(--gold);
-      color: #171513;
+      color: #282B4A;
       padding: 1rem 2rem;
       font-size: 13px;
       letter-spacing: 0.14em;
@@ -295,7 +297,7 @@
       gap: 1rem;
     }
     .mini-card {
-      background: rgba(255,255,255,0.07);
+      background: rgba(238,235,218,0.07);
       border: 1px solid var(--line);
       padding: 1.5rem;
       min-height: 150px;
@@ -334,9 +336,9 @@
     }
 
     footer {
-      background: #111111;
-      color: white;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      background: var(--bg-dark);
+      color: var(--charcoal);
+      border-top: 1px solid var(--line);
       padding: 2rem 2rem 2.5rem;
     }
     .footer-inner {
@@ -357,7 +359,7 @@
       font-size: 12px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.7);
+      color: var(--charcoal-soft);
     }
 
     @media (max-width: 900px) {
