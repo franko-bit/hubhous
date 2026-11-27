@@ -110,14 +110,10 @@
     .main-image-wrapper img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
       display: block;
       transition: transform 0.5s ease;
-    }
-
-    .main-image-wrapper:hover img {
-      transform: scale(1.02);
     }
 
     /* ---- Thumbnails section: centered under the main image ---- */
@@ -174,7 +170,7 @@
     .thumbnail img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       transition: transform 0.4s ease;
     }
@@ -187,10 +183,6 @@
     .thumbnail.active {
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(238,235,218,0.2);
-    }
-
-    .thumbnail:hover img {
-      transform: scale(1.08);
     }
 
     .gallery-topbar {
@@ -304,7 +296,18 @@
       { image: 'https://res.cloudinary.com/dzgd4r0oz/image/upload/w_1600,q_auto,f_auto/v1789454625/hubhom/quick_photo3_t0bhyo.jpg', title: 'Image 9' },
       { image: 'https://res.cloudinary.com/dzgd4r0oz/image/upload/w_1600,q_auto,f_auto/v1789454593/hubhom/QUICK_photo_27_xgmn5n.jpg', title: 'Image 10' },
       { image: 'https://res.cloudinary.com/dzgd4r0oz/image/upload/w_1600,q_auto,f_auto/v1789454033/hubhom/quick_photo_34_d2b56r.jpg', title: 'Image 11' },
-      { image: 'https://res.cloudinary.com/dzgd4r0oz/image/upload/w_1600,q_auto,f_auto/v1789454026/hubhom/quick_photo_3_dtbbi7.jpg', title: 'Image 12' }
+      { image: 'https://res.cloudinary.com/dzgd4r0oz/image/upload/w_1600,q_auto,f_auto/v1789454026/hubhom/quick_photo_3_dtbbi7.jpg', title: 'Image 12' },
+      { image: 'https://res.cloudinary.com/franklinrw/image/upload/w_1600,q_auto,f_auto/v1795795409/huhome_every12_ciwemr.jpg', title: 'Image 13' },
+      { image: 'https://res.cloudinary.com/franklinrw/image/upload/w_1600,q_auto,f_auto/v1795795409/huhome_every10_pkzphe.jpg', title: 'Image 14' },
+      { image: 'https://res.cloudinary.com/franklinrw/image/upload/w_1600,q_auto,f_auto/v1795795408/huhome_every11_sl46ty.jpg', title: 'Image 15' },
+      { image: 'https://res.cloudinary.com/franklinrw/image/upload/w_1600,q_auto,f_auto/v1795795406/huhome_every8_yglj5s.jpg', title: 'Image 16' },
+      { image: 'https://res.cloudinary.com/franklinrw/image/upload/w_1600,q_auto,f_auto/v1795795405/huhome_ever5_udd4po.png', title: 'Image 17' },
+      { image: 'https://res.cloudinary.com/franklinrw/image/upload/w_1600,q_auto,f_auto/v1795795402/huhome_every21_xj7ie2.jpg', title: 'Image 18' },
+      { image: 'https://res.cloudinary.com/franklinrw/image/upload/w_1600,q_auto,f_auto/v1795795400/huhome_every27_er7gkv.jpg', title: 'Image 19' },
+      { image: 'https://res.cloudinary.com/franklinrw/image/upload/w_1600,q_auto,f_auto/v1795795398/huhome_ever2_ohrmb6.png', title: 'Image 20' },
+      { image: 'https://res.cloudinary.com/franklinrw/image/upload/w_1600,q_auto,f_auto/v1795795398/huhome_every23_hy8ekz.jpg', title: 'Image 21' },
+      { image: 'https://res.cloudinary.com/franklinrw/image/upload/w_1600,q_auto,f_auto/v1795795398/huhome_every24_ecbre7.jpg', title: 'Image 22' },
+      { image: 'https://res.cloudinary.com/franklinrw/image/upload/w_1600,q_auto,f_auto/v1795795398/huhome_ever3_fyukay.png', title: 'Image 23' }
     ];
 
     const mainImage = document.getElementById('mainImage');

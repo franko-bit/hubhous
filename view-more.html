@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#282B4A">
+  <title>More Portfolios | HubHome</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #282B4A;
+      --ink-deep: #1E223F;
+      --paper: #EEEBDA;
+      --muted: #DCD6C5;
+      --line: rgba(238, 235, 218, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: radial-gradient(ellipse at 50% 0, #343A5E 0, var(--ink) 56%, var(--ink-deep) 100%);
+      color: var(--paper);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem clamp(1.25rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      color: var(--paper);
+    }
+
+    main {
+      width: min(1200px, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: clamp(4rem, 9vw, 7rem) 0;
+    }
+
+    .intro {
+      max-width: 720px;
+      margin: 0 auto clamp(2.5rem, 6vw, 4rem);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 300;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+
+    .intro p:last-child {
+      margin: 1.25rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .portfolio-card {
+      position: relative;
+      display: flex;
+      min-height: 390px;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: flex-end;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--ink-deep);
+      color: var(--paper);
+      text-decoration: none;
+      isolation: isolate;
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .portfolio-card::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 23, 45, 0.02) 25%, rgba(20, 23, 45, 0.88) 100%);
+      content: '';
+    }
+
+    .portfolio-card img {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .portfolio-card:hover,
+    .portfolio-card:focus-visible {
+      transform: translateY(-5px);
+      border-color: rgba(238, 235, 218, 0.58);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.24);
+    }
+
+    .portfolio-card:hover img,
+    .portfolio-card:focus-visible img {
+      transform: scale(1.05);
+    }
+
+    .portfolio-card:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 4px;
+    }
+
+    .card-copy {
+      padding: 1.5rem;
+    }
+
+    .card-category {
+      margin: 0 0 0.55rem;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .card-arrow {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      place-items: center;
+      border: 1px solid rgba(238, 235, 218, 0.52);
+      border-radius: 50%;
+      font-size: 18px;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .portfolio-card:hover .card-arrow,
+    .portfolio-card:focus-visible .card-arrow {
+      transform: translateX(3px);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 850px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .portfolio-card:last-child {
+        grid-column: 1 / -1;
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-card,
+      .portfolio-card:last-child {
+        grid-column: auto;
+        min-height: 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="">
+      <span>HUBHOME</span>
+    </a>
+    <a class="back-link" href="index.html">Back to home</a>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Explore our work</p>
+      <h1 id="page-title">View More</h1>
+      <p>Discover more projects across homes, construction, and hospitality.</p>
+    </section>
+
+    <section class="portfolio-grid" aria-label="Portfolio collections">
+      <a class="portfolio-card" href="https://hubdivin70.pixieset.com/hubhome/" target="_blank" rel="noopener noreferrer" aria-label="Open Hub Home portfolio in a new tab">
+        <img src="https://res.cloudinary.com/franklinrw/image/upload/w_1000,q_auto,f_auto/v1795795409/huhome_every12_ciwemr.jpg" alt="" fetchpriority="high">
+        <div class="card-copy">
+          <p class="card-category">Property photography</p>
+          <h2 class="card-title"><span>Hub Home</span><span class="card-arrow" aria-hidden="true">→</span></h2>
+        </div>
+      </a>
+      <a class="portfolio-card" href="https://hubdivin70.pixieset.com/construction/" target="_blank" rel="noopener noreferrer" aria-label="Open Construction portfolio in a new tab">
+        <img src="https://res.cloudinary.com/dzgd4r0oz/image/upload/w_1000,q_auto,f_auto/v1789454840/hubhom/DSC01343_srjilo.jpg" alt="" loading="lazy" decoding="async">
+        <div class="card-copy">
+          <p class="card-category">Built with purpose</p>
+          <h2 class="card-title"><span>Construction</span><span class="card-arrow" aria-hidden="true">→</span></h2>
+        </div>
+      </a>
+      <a class="portfolio-card" href="https://hubdivin70.pixieset.com/hospitality/" target="_blank" rel="noopener noreferrer" aria-label="Open Hospitality portfolio in a new tab">
+        <img src="https://res.cloudinary.com/dzgd4r0oz/image/upload/w_1000,q_auto,f_auto/v1789454839/hubhom/DSC01355_ep7v4c.jpg" alt="" loading="lazy" decoding="async">
+        <div class="card-copy">
+          <p class="card-category">Spaces to experience</p>
+          <h2 class="card-title"><span>Hospitality</span><span class="card-arrow" aria-hidden="true">→</span></h2>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer>© HubHome · Kigali, Rwanda</footer>
+</body>
+</html>
